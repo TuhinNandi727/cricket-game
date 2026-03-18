@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cricket Game</title>
+  <link rel ="stylesheet" href = "cricketGame.css">
+</head>
+<body>
+  <h1 id="title">Cricket Game Project</h1>
+  <div id="button">
+    <button id="bat" onclick="
+      userChoice = 'bat';
+      computerChoice = generateComputerChoice();
+      resultMsg = winnerSelection('bat', computerChoice);
+      displayResult('bat', computerChoice, resultMsg);
+      ">Bat</button>
+    <button id="ball" onclick="
+      userChoice = 'ball';
+      computerChoice = generateComputerChoice();
+      resultMsg = winnerSelection('ball', computerChoice);
+      displayResult('ball', computerChoice, resultMsg);
+      ">Ball</button>
+    <button id="stump" onclick="
+      userChoice = 'stump';
+      computerChoice = generateComputerChoice();
+      resultMsg = winnerSelection('stump', computerChoice,);
+      displayResult('stump', computerChoice, resultMsg);
+      ">Stump</button>
+  </div>
+  <script>
+    let userChoice;
+    let computerChoice;
+    let resultMsg;
+    let userScore=0;
+    let computerScore=0;
+    function generateComputerChoice(){
+      let choice = Math.floor(Math.random()*3);
+      if(choice == 0){
+      return 'bat';
+    } else if(choice==1){
+      return'ball';
+    } else{
+      return'stump';
+    }
+    }
+    function winnerSelection(userMove, computerMove){
+      if(userMove==computerMove){
+        return `it's a tie`;
+      }else if(userMove=='bat' && computerMove=='ball'){
+        userScore += 1;
+        return "User win";
+      }else if(userMove=='bat' && computerMove=='stump'){
+        computerScore += 1
+        return "Computer win";
+      }else if(userMove=='ball' && computerMove=='bat'){
+        computerScore += 1;
+        return "Computer win";
+      }else if(userMove=='ball' && computerMove=='stump'){
+        userScore += 1
+        return "User win";
+      }else if(userMove=='stump' && computerMove=='ball'){
+        computerScore += 1;
+        return "Computer win";
+      }else{
+        userScore += 1
+        return "User win";
+      }
+    }
+    function displayResult(userMove, computerMove){
+      alert(`You have chosen ${userChoice} and Computer have chosen ${computerChoice} ${resultMsg}.
+      Score -> user: ${userScore}
+          computer: ${computerScore}`
+      );
+    }
+  </script>
+</body>
+</html>

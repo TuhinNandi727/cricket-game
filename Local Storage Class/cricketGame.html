@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cricket Game</title>
+  <link rel ="stylesheet" href = "cricketGame.css">
+</head>
+<body>
+  <h1 id="title">Cricket Game Project</h1>
+  <div id="button">
+    <button id="bat" onclick="
+      userChoice = 'bat';
+      computerChoice = generateComputerChoice();
+      resultMsg = winnerSelection('bat', computerChoice);
+      displayResult('bat', computerChoice);
+      ">Bat</button>
+    <button id="ball" onclick="
+      userChoice = 'ball';
+      computerChoice = generateComputerChoice();
+      resultMsg = winnerSelection('ball', computerChoice);
+      displayResult('ball', computerChoice);
+      ">Ball</button>
+    <button id="stump" onclick="
+      userChoice = 'stump';
+      computerChoice = generateComputerChoice();
+      resultMsg = winnerSelection('stump', computerChoice);
+      displayResult('stump', computerChoice);
+      ">Stump</button>
+  </div>
+  <button id="reset" onclick="localStorage.clear();
+  score.user=0;
+  score.computer=0;
+  score.tie=0;
+  alert(`local has been cleared.
+    ${score.displayScore()}
+  `)">RESET</button>
+  <script>
+    let userChoice;
+    let computerChoice;
+    let resultMsg;
+    let score = JSON.parse(localStorage.getItem('score')) || {
+      user : 0,
+      computer : 0,
+      tie : 0,
+      displayScore: function(){
+        return `User : ${this.user}, Computer : ${this.computer}, Tie : ${this.tie}`;
+      }
+    };
+    function generateComputerChoice(){
+      let choice = Math.floor(Math.random()*3);
+      if(choice == 0){
+      return 'bat';
+    } else if(choice==1){
+      return'ball';
+    } else{
+      return'stump';
+    }
+    }
+    function winnerSelection(userMove, computerMove){
+      if(userMove==computerMove){
+        score.tie++;
+        return `it's a tie`;
+      }else if(userMove=='bat' && computerMove=='ball'){
+        score.user++;
+        return "User win";
+      }else if(userMove=='bat' && computerMove=='stump'){
+        score.computer++;
+        return "Computer win";
+      }else if(userMove=='ball' && computerMove=='bat'){
+        score.computer++;
+        return "Computer win";
+      }else if(userMove=='ball' && computerMove=='stump'){
+        score.user++;
+        return "User win";
+      }else if(userMove=='stump' && computerMove=='ball'){
+        score.computer++;
+        return "Computer win";
+      }else{
+        score.user++;
+        return "User win";
+      }
+    }
+    function displayResult(userMove, computerMove){  
+      localStorage.setItem('score',JSON.stringify(score));
+      alert(`You have chosen ${userChoice} and Computer have chosen ${computerChoice}.
+      ${resultMsg}
+      ${score.displayScore()}`
+      );
+    }
+  </script>
+</body>
+</html>

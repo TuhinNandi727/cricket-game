@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cricket Game</title>
+  <link rel ="stylesheet" href = "cricketGame.css">
+</head>
+<body>
+  <h1 id="title">Cricket Project Game</h1>
+  <div id="button">
+    <button id="bat" onclick="
+      alert('You Have Choose Bat');
+      userChoice = 'bat';
+      let computerChoice = Math.round(Math.random()*3);
+      if(computerChoice== 1||computerChoice== 0){
+      computerChoice='bat';
+      alert('Comuter Choice is Bat');
+    }else if(computerChoice==2){
+      computerChoice='ball';
+      alert('Computer Choice is Ball');
+    } else{
+      computerChoice='stump';
+      alert('Computer Choice is Stump');
+    }
+      if(computerChoice=='bat'){
+        alert('Its a Tie');
+      }else if(computerChoice=='ball'){
+        alert('User Win');
+      }else{
+        alert('Computer Win');
+      }
+      ">Bat</button>
+    <button id="ball" onclick="
+      alert('You Have Choose Ball');
+      userChoice = 'ball';
+      computerChoice = Math.round(Math.random()*3);
+      if(computerChoice== 1||computerChoice== 0){
+      computerChoice='bat';
+      alert('Comuter Choice is Bat');
+    }else if(computerChoice==2){
+      computerChoice='ball';
+      alert('Computer Choice is Ball');
+    } else{
+      computerChoice='stump';
+      alert('Computer Choice is Stump');
+    }
+      if(computerChoice=='ball'){
+        alert('Its a Tie');
+      }else if(computerChoice=='bat'){
+        alert('Computer Win');
+      }else{
+        alert('User Win');
+      }
+      ">Ball</button>
+    <button id="stump" onclick="
+      alert('You Have Choose stump');
+      userChoice = 'stump';
+      computerChoice = Math.round(Math.random()*3);
+      if(computerChoice== 1||computerChoice== 0){
+      computerChoice='bat';
+      alert('Comuter Choice is Bat');
+    }else if(computerChoice==2){
+      computerChoice='ball';
+      alert('Computer Choice is Ball');
+    } else{
+      computerChoice='stump';
+      alert('Computer Choice is Stump');
+    }
+      if(computerChoice=='stump'){
+        alert('Its a Tie');
+      }else if(computerChoice=='bat'){
+        alert('User Win');
+      }else{
+        alert('Computer Win');
+      }
+      ">Stump</button>
+  </div>
+  <script>
+    let userChoice;
+  </script>
+</body>
+</html>
